@@ -21,7 +21,18 @@ jobs:
       - name: Extrair projeto
         run: |
           mkdir -p project
-          unzip -q painel-diretor-live-stream-android-github.zip -d project
+          ZIP=$(find . -maxdepth 1 -type f -iname "*.zip" | head -n 1)
+
+          if [ -z "$ZIP" ]; then
+            echo "ERRO: Nenhum arquivo ZIP encontrado!"
+            exit 1
+          fi
+
+          echo "Extraindo: $ZIP"
+          unzip -q "$ZIP" -d project
+
+          echo "Extraindo: $ZIP"
+          unzip -q "$ZIP" -d project
 
       - name: Configurar Java
         uses: actions/setup-java@v4
