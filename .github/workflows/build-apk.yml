@@ -17,10 +17,11 @@ jobs:
     steps:
       - name: Baixar projeto
         uses: actions/checkout@v4
-
+      
       - name: Extrair projeto
         run: |
           mkdir -p project
+
           ZIP=$(find . -maxdepth 1 -type f -iname "*.zip" | head -n 1)
 
           if [ -z "$ZIP" ]; then
@@ -29,10 +30,9 @@ jobs:
           fi
 
           echo "Extraindo: $ZIP"
-          unzip -q "$ZIP" -d project
+          unzip -oq "$ZIP" -d project
 
-          echo "Extraindo: $ZIP"
-          unzip -q "$ZIP" -d project
+          echo "Extração concluída!"
 
       - name: Configurar Java
         uses: actions/setup-java@v4
